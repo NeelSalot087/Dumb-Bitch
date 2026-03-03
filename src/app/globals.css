@@ -1,26 +1,237 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-sage: #B4BFA6;
+  --color-dusty-pink: #D4B2B8;
+  --color-lavender: #C4B8D4;
+  --color-peach: #FFDAB9;
+  --color-sky-blue: #AEC6CF;
+
+  /* Vibrant Holi Colors */
+  --color-holi-pink: #ff1a75;
+  --color-holi-orange: #ff8c00;
+  --color-holi-green: #32cd32;
+  --color-holi-purple: #9400d3;
+  --color-holi-blue: #00bfff;
+  --color-holi-yellow: #ffd700;
+
+  --color-background: #fdf6f9;
+  --color-foreground: #1a1a1a;
+
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #fdf6f9;
+  --foreground: #1a1a1a;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  cursor: none;
+  /* Hide default cursor */
+  transition: background-color 1s ease, color 1s ease;
+}
+
+/* =============================================
+   VAMPIRE MODE - THE SALVATORE FLIP
+   Elegant darkness, not a broken dark mode
+   ============================================= */
+
+body.vampire-active {
+  background: #000 !important;
+}
+
+/* Blood red fog vignette around the entire screen */
+body.vampire-active::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: radial-gradient(ellipse at center,
+      transparent 40%,
+      rgba(80, 0, 0, 0.5) 100%);
+  animation: blood-vignette 4s ease-in-out infinite alternate;
+}
+
+@keyframes blood-vignette {
+  from {
+    opacity: 0.6;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Every section gets cinematic obsidian */
+body.vampire-active section {
+  background-color: #0a0000 !important;
+  background-image: none !important;
+}
+
+/* Dark obsidian cards with a subtle red inner glow */
+body.vampire-active .bg-white,
+body.vampire-active .bg-white\/50,
+body.vampire-active .bg-white\/95,
+body.vampire-active .bg-\[\#faf7fb\],
+body.vampire-active .bg-stone-100 {
+  background-color: #111111 !important;
+  border-color: rgba(160, 0, 0, 0.5) !important;
+  box-shadow: 0 0 0 1px rgba(160, 0, 0, 0.1), 0 20px 60px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Headings blaze with blood crimson */
+body.vampire-active h1,
+body.vampire-active h2 {
+  color: #cc2200 !important;
+  text-shadow:
+    0 0 10px rgba(200, 0, 0, 0.8),
+    0 0 40px rgba(180, 0, 0, 0.4),
+    0 0 80px rgba(100, 0, 0, 0.2) !important;
+}
+
+/* Body text: clean, readable ivory */
+body.vampire-active p,
+body.vampire-active h3,
+body.vampire-active h4,
+body.vampire-active span,
+body.vampire-active a {
+  color: #e8ddd8 !important;
+}
+
+/* Pink accent → blood crimson */
+body.vampire-active .text-\[\#ff1a75\] {
+  color: #cc2200 !important;
+  text-shadow: 0 0 10px rgba(200, 0, 0, 0.5) !important;
+}
+
+body.vampire-active .bg-\[\#ff1a75\] {
+  background-color: #880000 !important;
+}
+
+/* Borders gain a subtle blood glow */
+body.vampire-active .border-black,
+body.vampire-active .border-8,
+body.vampire-active .border-4 {
+  border-color: #660000 !important;
+}
+
+/* Red vampire scrollbar */
+body.vampire-active::-webkit-scrollbar {
+  background: #000;
+  width: 8px;
+}
+
+body.vampire-active::-webkit-scrollbar-thumb {
+  background: #660000;
+  border-radius: 4px;
+}
+
+body.vampire-active::-webkit-scrollbar-thumb:hover {
+  background: #cc0000;
+}
+
+/* Blood pulse for buttons */
+@keyframes blood-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 8px rgba(180, 0, 0, 0.4), 0 0 0 rgba(180, 0, 0, 0);
+  }
+
+  50% {
+    box-shadow: 0 0 30px rgba(200, 0, 0, 0.9), 0 0 60px rgba(100, 0, 0, 0.3);
+  }
+}
+
+body.vampire-active button:not([class*="bg-transparent"]) {
+  background-color: #880000 !important;
+  color: #fff !important;
+  border-color: #cc0000 !important;
+  animation: blood-pulse 2.5s ease-in-out infinite !important;
+}
+
+/* Images gain a subtle red tint */
+body.vampire-active img {
+  filter: saturate(0.7) sepia(0.3) hue-rotate(-20deg) brightness(0.85) !important;
+}
+
+
+@keyframes bounce-slow {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 2s infinite ease-in-out;
+}
+
+@keyframes shake {
+  0% {
+    transform: translate(1px, 1px) rotate(0deg);
+  }
+
+  10% {
+    transform: translate(-1px, -2px) rotate(-1deg);
+  }
+
+  20% {
+    transform: translate(-3px, 0px) rotate(1deg);
+  }
+
+  30% {
+    transform: translate(3px, 2px) rotate(0deg);
+  }
+
+  40% {
+    transform: translate(1px, -1px) rotate(1deg);
+  }
+
+  50% {
+    transform: translate(-1px, 2px) rotate(-1deg);
+  }
+
+  60% {
+    transform: translate(-3px, 1px) rotate(0deg);
+  }
+
+  70% {
+    transform: translate(3px, 1px) rotate(-1deg);
+  }
+
+  80% {
+    transform: translate(-1px, -1px) rotate(1deg);
+  }
+
+  90% {
+    transform: translate(1px, 2px) rotate(0deg);
+  }
+
+  100% {
+    transform: translate(1px, -2px) rotate(-1deg);
+  }
+}
+
+.shake-it {
+  animation: shake 0.5s;
+  animation-iteration-count: infinite;
+}
+
+::selection {
+  background: var(--color-holi-pink);
+  color: #fff;
 }
